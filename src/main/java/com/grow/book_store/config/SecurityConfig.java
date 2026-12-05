@@ -3,6 +3,7 @@ package com.grow.book_store.config;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.Customizer;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
@@ -16,13 +17,28 @@ import org.springframework.security.web.SecurityFilterChain;
 
 @Configuration
 @EnableWebSecurity
+@EnableMethodSecurity
 public class SecurityConfig {
 
     @Bean
     public UserDetailsService userDetailsService() {
-        UserDetails userOne = User.withUsername("user1").password(passwordEncoder().encode("123")).build();
-        UserDetails userTwo = User.withUsername("user2").password(passwordEncoder().encode("123")).build();
-        UserDetails admin = User.withUsername("admin").password(passwordEncoder().encode("123")).build();
+        UserDetails userOne = User
+                .withUsername("user1")
+                .password(passwordEncoder().encode("123"))
+                .roles("USER")
+                .build();
+
+        UserDetails userTwo = User
+                .withUsername("user2")
+                .password(passwordEncoder().encode("123"))
+                .roles("USER")
+                .build();
+
+        UserDetails admin = User
+                .withUsername("admin")
+                .password(passwordEncoder().encode("1928"))
+                .roles("ADMIN")
+                .build();
         return new InMemoryUserDetailsManager(userOne, userTwo, admin);
     }
 
