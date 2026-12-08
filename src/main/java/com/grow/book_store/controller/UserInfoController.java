@@ -12,7 +12,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/user-info")
 public class UserInfoController {
-    private UserInfoService userInfoService;
+    private final UserInfoService userInfoService;
 
     @Autowired
     UserInfoController(UserInfoService userInfoService) {
@@ -29,5 +29,10 @@ public class UserInfoController {
     public ResponseEntity<List<UserInfoDto>> createAllUserInfo(@RequestBody List<UserInfoDto> userInfoDto) {
         List<UserInfoDto> usersInfoResponse = userInfoService.createAllUsers(userInfoDto);
         return ResponseEntity.status(HttpStatus.CREATED).body(usersInfoResponse);
+    }
+
+    @PostMapping("/login")
+    public ResponseEntity<String> getUserInfo(@RequestBody UserInfoDto userInfoDto) {
+        return ResponseEntity.ok(this.userInfoService.getUserInfo(userInfoDto));
     }
 }

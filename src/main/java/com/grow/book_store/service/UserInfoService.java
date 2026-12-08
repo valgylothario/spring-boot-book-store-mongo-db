@@ -8,4 +8,6 @@ public interface UserInfoService {
     public UserInfoDto createUser(UserInfoDto userInfoDto);
 
     public List<UserInfoDto> createAllUsers(List<UserInfoDto> usersInfoDto);
+
+    public String getUserInfo(UserInfoDto userInfoDto);
 }
